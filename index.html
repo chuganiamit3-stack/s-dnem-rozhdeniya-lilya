@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>С днём рождения, Лиля!</title>
+<meta property="og:title" content="С днём рождения, Лиля! 🎂">
+<meta property="og:description" content="Открытка для тебя — открой и задуй свечи">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(170deg, #fff8f0 0%, #ffe3c9 55%, #f7c59f 100%);
+    transition: background 1.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* When all candles are out, the room goes dark for a beat */
+  body.dark {
+    background: linear-gradient(170deg, #2b2035 0%, #3a2a3f 55%, #4a3345 100%);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100dvh;
+    padding: 24px;
+    transition: opacity 1.1s ease;
+  }
+
+  /* ---------- Scene 1: cake ---------- */
+
+  #scene-cake.hidden { opacity: 0; pointer-events: none; }
+
+  .hint {
+    font-size: 20px;
+    color: #7a4a2b;
+    text-align: center;
+    margin-bottom: 8px;
+    transition: color 1.2s ease, opacity .8s ease;
+  }
+  .hint small { display: block; font-size: 14px; opacity: .7; margin-top: 6px; }
+  body.dark .hint { color: #e8d5c0; }
+  .hint.gone { opacity: 0; }
+
+  .cake-wrap {
+    position: relative;
+    margin-top: 40px;
+    filter: drop-shadow(0 18px 22px rgba(122, 62, 24, .25));
+  }
+
+  .candles {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -6px;
+  }
+
+  .candle {
+    position: relative;
+    width: 12px;
+    height: 58px;
+    border-radius: 6px;
+    cursor: pointer;
+    /* generous invisible tap target around the thin candle */
+    outline: 14px solid transparent;
+  }
+  .candle:nth-child(1) { background: repeating-linear-gradient(45deg, #ff9f9f 0 6px, #ffd3d3 6px 12px); }
+  .candle:nth-child(2) { background: repeating-linear-gradient(45deg, #9fd0ff 0 6px, #d6ebff 6px 12px); height: 66px; }
+  .candle:nth-child(3) { background: repeating-linear-gradient(45deg, #ffd27a 0 6px, #ffeccc 6px 12px); height: 74px; }
+  .candle:nth-child(4) { background: repeating-linear-gradient(45deg, #b8f0b0 0 6px, #e2ffd9 6px 12px); height: 66px; }
+  .candle:nth-child(5) { background: repeating-linear-gradient(45deg, #d9b3ff 0 6px, #f0e0ff 6px 12px); }
+
+  .wick {
+    position: absolute;
+    top: -7px; left: 50%;
+    width: 2px; height: 8px;
+    background: #6b4a2f;
+    transform: translateX(-50%);
+  }
+
+  .flame {
+    position: absolute;
+    top: -34px; left: 50%;
+    width: 18px; height: 30px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 50% 78%, #fff5c2 0%, #ffd35c 45%, #ff9b2e 75%, rgba(255, 120, 30, 0) 100%);
+    border-radius: 50% 50% 46% 54% / 62% 62% 38% 38%;
+    transform-origin: 50% 100%;
+    animation: flicker .55s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 10px rgba(255, 170, 60, .8));
+  }
+  .candle:nth-child(2) .flame { animation-duration: .48s; }
+  .candle:nth-child(3) .flame { animation-duration: .62s; }
+  .candle:nth-child(4) .flame { animation-duration: .51s; }
+  .candle:nth-child(5) .flame { animation-duration: .58s; }
+
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    to   { transform: translateX(-50%) scale(.92, 1.08) rotate(3deg); }
+  }
+
+  .candle.out .flame {
+    animation: blow-out .35s ease-out forwards;
+  }
+  @keyframes blow-out {
+    40% { transform: translateX(-50%) scale(.6, 1.5); opacity: .9; }
+    100% { transform: translateX(-50%) scale(.1, 2); opacity: 0; }
+  }
+
+  .smoke {
+    position: absolute;
+    top: -30px; left: 50%;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(150, 150, 160, .55);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .candle.out .smoke { animation: rise 1.6s ease-out forwards; }
+  @keyframes rise {
+    0%   { opacity: 0; transform: translate(-50%, 0) scale(.6); }
+    15%  { opacity: .7; }
+    100% { opacity: 0; transform: translate(-30%, -70px) scale(2.4); }
+  }
+
+  .tier { border-radius: 14px 14px 10px 10px; margin: 0 auto; position: relative; }
+
+  .tier-top {
+    width: 190px; height: 78px;
+    background: linear-gradient(180deg, #ffb3c1 0%, #ff8fa3 100%);
+  }
+  .tier-bottom {
+    width: 260px; height: 92px;
+    margin-top: -8px;
+    background: linear-gradient(180deg, #a5714b 0%, #8a5a38 100%);
+  }
+
+  /* frosting drips */
+  .drips { position: absolute; top: -2px; left: 0; right: 0; height: 34px; display: flex; justify-content: space-around; }
+  .drips i {
+    width: 26px; background: #fff3e6;
+    border-radius: 0 0 13px 13px;
+  }
+  .tier-top .drips i { background: #ffe1e8; }
+  .tier-top .drips i:nth-child(odd)  { height: 26px; }
+  .tier-top .drips i:nth-child(even) { height: 18px; }
+  .tier-bottom .drips i { background: #ffb3c1; }
+  .tier-bottom .drips i:nth-child(odd)  { height: 30px; }
+  .tier-bottom .drips i:nth-child(even) { height: 20px; }
+  .drips::before {
+    content: ""; position: absolute; top: -4px; left: 0; right: 0; height: 10px;
+    background: inherit;
+  }
+  .tier-top   .drips::before { background: #ffe1e8; border-radius: 10px 10px 0 0; }
+  .tier-bottom .drips::before { background: #ffb3c1; border-radius: 10px 10px 0 0; }
+
+  .plate {
+    width: 320px; height: 26px;
+    margin: -4px auto 0;
+    background: linear-gradient(180deg, #fdfdfd 0%, #ddd3cc 100%);
+    border-radius: 50%;
+  }
+
+  /* ---------- Scene 2: wish ---------- */
+
+  #scene-wish {
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+  }
+  #scene-wish.visible { opacity: 1; pointer-events: auto; }
+
+  #scene-wish h1 {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: clamp(44px, 11vw, 72px);
+    color: #b03a5b;
+    line-height: 1.1;
+    margin-bottom: 22px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1s ease .3s, transform 1s ease .3s;
+  }
+  #scene-wish p {
+    max-width: 34em;
+    font-size: clamp(17px, 4.4vw, 21px);
+    line-height: 1.65;
+    color: #5b3a29;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1s ease 1s, transform 1s ease 1s;
+  }
+  #scene-wish.visible h1, #scene-wish.visible p { opacity: 1; transform: none; }
+
+  #replay {
+    margin-top: 36px;
+    font-size: 15px;
+    color: #a5714b;
+    background: none;
+    border: 1px solid rgba(165, 113, 75, .4);
+    border-radius: 20px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    opacity: 0;
+    transition: opacity 1s ease 2s;
+  }
+  #scene-wish.visible #replay { opacity: 1; }
+
+  /* confetti */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: .3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flame { animation-duration: 2s; }
+    .confetti { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<main id="scene-cake" class="scene">
+  <div class="hint" id="hint">Загадай желание и задуй свечи&nbsp;🎂<small>(нажимай на огоньки)</small></div>
+  <div class="cake-wrap">
+    <div class="candles">
+      <div class="candle"><span class="flame"></span><span class="wick"></span><span class="smoke"></span></div>
+      <div class="candle"><span class="flame"></span><span class="wick"></span><span class="smoke"></span></div>
+      <div class="candle"><span class="flame"></span><span class="wick"></span><span class="smoke"></span></div>
+      <div class="candle"><span class="flame"></span><span class="wick"></span><span class="smoke"></span></div>
+      <div class="candle"><span class="flame"></span><span class="wick"></span><span class="smoke"></span></div>
+    </div>
+    <div class="tier tier-top"><div class="drips"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="tier tier-bottom"><div class="drips"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="plate"></div>
+  </div>
+</main>
+
+<main id="scene-wish" class="scene">
+  <h1>Лиля, с&nbsp;днём рождения!</h1>
+  <p>Пусть каждый день находится повод улыбнуться, а&nbsp;всё задуманное сбывается легко&nbsp;— как будто само собой. Тепла, ярких мелочей и&nbsp;людей рядом, с&nbsp;которыми хорошо. Очень здорово, что ты есть!&nbsp;💛</p>
+  <button id="replay" type="button">↻ ещё раз</button>
+</main>
+
+<script>
+  const candles = document.querySelectorAll(".candle");
+  const CONFETTI_COLORS = ["#ff8fa3", "#ffd27a", "#9fd0ff", "#b8f0b0", "#d9b3ff", "#ffb3c1"];
+  let litCount = candles.length;
+
+  candles.forEach((candle) => {
+    candle.addEventListener("pointerdown", () => {
+      if (candle.classList.contains("out")) return;
+      candle.classList.add("out");
+      litCount -= 1;
+      if (litCount === 0) allOut();
+    });
+  });
+
+  function allOut() {
+    document.getElementById("hint").classList.add("gone");
+    document.body.classList.add("dark");
+    // a beat of darkness with drifting smoke, then the light returns with the wish
+    setTimeout(() => {
+      document.body.classList.remove("dark");
+      document.getElementById("scene-cake").classList.add("hidden");
+      document.getElementById("scene-wish").classList.add("visible");
+      launchConfetti();
+    }, 1800);
+  }
+
+  function launchConfetti() {
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement("span");
+      piece.className = "confetti";
+      const size = 6 + Math.random() * 7;
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.width = size + "px";
+      piece.style.height = size * 0.45 + "px";
+      piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+      piece.style.animationDuration = 3.5 + Math.random() * 4 + "s";
+      piece.style.animationDelay = Math.random() * 4 + "s";
+      document.body.appendChild(piece);
+    }
+  }
+
+  document.getElementById("replay").addEventListener("click", () => location.reload());
+</script>
+
+</body>
+</html>
